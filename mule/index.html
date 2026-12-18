@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>SVRN — Mule Flight Log</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;850&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #222222;
+    --text: #e0e0e0;
+    --muted: #777777;
+    --red: #c30000;
+    --font-brand: 'Jost', sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    padding: 2.5rem 1.25rem;
+  }
+
+  main {
+    max-width: 840px;
+    margin: 0 auto;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.25rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .brand {
+    font-family: var(--font-brand);
+    font-size: 1.5rem;
+    font-weight: 850;
+    letter-spacing: 0.25em;
+    color: var(--red);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .brand span {
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    font-size: 0.95rem;
+    text-transform: none;
+    margin-left: 0.2rem;
+  }
+
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .header-desc {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 720px;
+  }
+
+  section.flight {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--red);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  h2 {
+    font-family: var(--font-brand);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .sub {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 700px) {
+    .grid {
+      grid-template-columns: 1.25fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .video-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    background: #000;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .video-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+
+  .plot img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .caption {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  footer {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="header-top">
+      <a class="brand" href="/">SVRN <span>/mule</span></a>
+      <div class="meta">Flight Test Log &middot; GPS Logged Only</div>
+    </div>
+    <p class="header-desc">
+      FOCUS — PX4-faithful bare-metal Rust flight computer, no RTOS, running on hardware. Extended in simulation to triple-CPU TMR (9 IMUs total).<br>
+      GPS logged as independent truth only (excluded from estimator). All tracks in local NED meters from takeoff (0,0).
+    </p>
+  </header>
+
+  <!-- FLIGHT 1 -->
+  <section class="flight" id="f1">
+    <h2>Flight 1 — Baseline (No Pitot)</h2>
+    <div class="sub">Matek H743 Slim V3 &middot; ICM-42688-P + BMI270 &middot; DPS310 baro (foam shielded) &middot; IST8310 mag &middot; GPS fusion OFF</div>
+    <div class="grid">
+      <div class="video-wrap">
+        <!-- Replace VIDEO_ID_F1 with your unlisted YouTube ID -->
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_F1?rel=0" allowfullscreen></iframe>
+      </div>
+      <div class="plot">
+        <img src="f1_drift_plot.png" alt="Flight 1 Local NED Track: FOCUS vs GPS truth">
+        <div class="caption">&Delta;North vs. &Delta;East (meters from takeoff).</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>t (s)</th>
+          <th>&Delta;N FOCUS (m)</th>
+          <th>&Delta;E FOCUS (m)</th>
+          <th>&Delta;N GPS (m)</th>
+          <th>&Delta;E GPS (m)</th>
+          <th>Drift (m)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+        <tr><td>30.0</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+        <tr><td>60.0</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- FLIGHT 2 -->
+  <section class="flight" id="f2">
+    <h2>Flight 2 — Airspeed Bounded (Matek ASPD-4525)</h2>
+    <div class="sub">Same stack + MS4525DO pitot tube &middot; GPS fusion OFF</div>
+    <div class="grid">
+      <div class="video-wrap">
+        <!-- Replace VIDEO_ID_F2 with your unlisted YouTube ID -->
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_F2?rel=0" allowfullscreen></iframe>
+      </div>
+      <div class="plot">
+        <img src="f2_drift_plot.png" alt="Flight 2 Local NED Track: FOCUS vs GPS truth">
+        <div class="caption">&Delta;North vs. &Delta;East (meters from takeoff).</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>t (s)</th>
+          <th>&Delta;N FOCUS (m)</th>
+          <th>&Delta;E FOCUS (m)</th>
+          <th>&Delta;N GPS (m)</th>
+          <th>&Delta;E GPS (m)</th>
+          <th>Drift (m)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+        <tr><td>30.0</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+        <tr><td>60.0</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    uri [at] svrnusa.com &middot; Raw CSV telemetry available on request.
+  </footer>
+</main>
+</body>
+</html>
